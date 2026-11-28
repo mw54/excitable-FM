@@ -1,0 +1,46 @@
+{
+  "circuit": {
+    "beta_x": 5.0,
+    "beta_y": 0.1,
+    "gamma_x": 1.0,
+    "gamma_y": 0.05,
+    "K_x": 1.0,
+    "K_y": 0.4,
+    "K_u": 1.0,
+    "n_x": 3,
+    "n_y": 3,
+    "n_u": 1,
+    "kappa": 1.0,
+    "omega": 24.0
+  },
+  "inputs": [0.016, 0.01755, 0.01925, 0.02111, 0.02316, 0.0254, 0.02786, 0.03056, 0.03351, 0.03676, 0.04032, 0.04422, 0.0485, 0.0532, 0.05835, 0.064],
+  "simulation": {
+    "target_pulses": 4096,
+    "chunk_time": 16384,
+    "workers": 16
+  },
+  "pulse_detection": {
+    "on_fraction": 0.5,
+    "recovery_fraction": 0.25
+  },
+  "analysis": {
+    "fano_window_periods": 10,
+    "n_bootstrap": 256
+  },
+  "paths": {
+    "trajectories": "trajectories",
+    "pulses": "results/pulses.csv",
+    "summary": "results/summary.csv",
+    "parameters": "results/parameters.json",
+    "figures": "figures"
+  },
+  "figures": {
+    "example_u": 0.03351,
+    "n_representative": 5,
+    "n_scatter": 24,
+    "n_train_pulses": 5,
+    "trail": 24,
+    "animation_dt": 1,
+    "animation_frames": 1200
+  }
+}
