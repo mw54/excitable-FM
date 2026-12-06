@@ -32,7 +32,8 @@
     "pulses": "results/pulses.csv",
     "summary": "results/summary.csv",
     "parameters": "results/parameters.json",
-    "figures": "figures"
+    "figures": "figures",
+    "report": "report"
   },
   "figures": {
     "example_u": 0.03351,

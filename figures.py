@@ -34,8 +34,8 @@ OUTSIDE = {"loc": "center left", "bbox_to_anchor": (1, 0.5)}
 
 # --- system ---------------------------------------------------------------------------
 
-def phase_portrait(system, u, inputs, on_fraction, path):
-    """Nullclines and flow field at input u; deterministic pulse; fixed points at all inputs."""
+def phase_portrait(system, u, on_fraction, path):
+    """Nullclines and flow field at input u; deterministic pulse; fixed point."""
     fig, ax = plt.subplots(figsize=SIZE_LEGEND)
 
     # Deterministic pulse, started just above the excitation threshold at rest.
@@ -56,17 +56,7 @@ def phase_portrait(system, u, inputs, on_fraction, path):
     ax.plot(xs, ny, label=r"$\dot y = 0$")
     ax.plot(pulse.x, pulse.y, color="black", label="pulse")
 
-    # # Fixed points at every input: color by u, solid if stable, hollow if not.
-    # norm = plt.Normalize(min(inputs), max(inputs))
-    # for v in inputs:
-    #     points, types = system.fixed_points(v)
-    #     for (x, y), kind in zip(points, types):
-    #         color = plt.cm.viridis(norm(v))
-    #         ax.scatter(x, y, color=color if kind.startswith("stable") else "none",
-    #                    edgecolors=color, zorder=3, s=16)
-    # ax.scatter([], [], color="grey", label="stable")
-    # ax.scatter([], [], color="none", edgecolors="grey", label="unstable")
-    # fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap="viridis"), ax=ax, label="u", shrink=0.5, anchor=(0.0, 0.0))
+    # Fixed points: solid if stable, hollow if not.
     for (x, y), kind in zip(*system.fixed_points(u)):
         ax.scatter(x, y, color="black" if kind.startswith("stable") else "none", edgecolors="black", zorder=3, label="fixed")
         
